@@ -1,95 +1,47 @@
-<!DOCTYPE html>
-<!--
- *  Copyright (c) 2015 The WebRTC project authors. All Rights Reserved.
- *
- *  Use of this source code is governed by a BSD-style license
- *  that can be found in the LICENSE file in the root of the source
- *  tree.
--->
-<html>
-<head>
-
-    <meta charset="utf-8">
-    <meta name="description" content="WebRTC code samples">
-    <meta name="viewport" content="width=device-width, user-scalable=yes, initial-scale=1, maximum-scale=1">
-    <meta itemprop="description" content="Client-side WebRTC code samples">
-    <meta itemprop="image" content="../../../images/webrtc-icon-192x192.png">
-    <meta itemprop="name" content="WebRTC code samples">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta id="theme-color" name="theme-color" content="#ffffff">
-
-    <base target="_blank">
-
-    <title>MediaStream Recording</title>
-
-    <!--link rel="icon" sizes="192x192" href="../../../images/webrtc-icon-192x192.png"-->
-    <link href="//fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" href="../../../css/main.css">
-    <link rel="stylesheet" href="css/main.css">
-
-</head>
-
-<body onload="ss22()">
-
-<div id="container">
-
-    <h1><a href="//webrtc.github.io/samples/" title="WebRTC samples homepage">WebRTC samples</a>
-        <span>MediaRecorder</span></h1>
-
-    <p>For more information see the MediaStream Recording API <a
-            href="http://w3c.github.io/mediacapture-record/MediaRecorder.html"
-            title="W3C MediaStream Recording API Editor's Draft">Editor's&nbsp;Draft</a>.</p>
-
-    <video id="gum" playsinline autoplay muted></video>
-    <video id="recorded" playsinline loop></video>
-
-    <div>
-        <button id="start">Start camera</button>
-        <button id="record" disabled>Start Recording</button>
-        <button id="play" disabled>Play</button>
-        <button id="download" disabled>Download</button>
-    </div>
-
-    <div>
-        <h4>Media Stream Constraints options</h4>
-        <p>Echo cancellation: <input type="checkbox" id="echoCancellation"></p>
-    </div>
-
-    <div>
-        <span id="errorMsg"></span>
-    </div>
-    <p id="output"></p>
-    <a href="https://github.com/webrtc/samples/tree/gh-pages/src/content/getusermedia/record"
-       title="View source for this page on GitHub" id="viewSource">View source on GitHub</a>
-
+---
+layout: default
+nav: home
+---
+<h1 class="name">Sudarshan Srinivasan</h1>
+<p class="role">Systems researcher · Linux kernel · memory interference</p>
+<div class="bio">
+  <p>I am a PhD candidate in the Computer Systems Group at IIIT Hyderabad, where I started in August 2023. My research looks at shared-memory interference on multicore and edge AI platforms: when CPU cores and an integrated GPU compete for the same memory, how badly does each slow down, and how can the operating system keep that contention predictable? My work ranges from bandwidth regulation in the Linux kernel to LLM inference on integrated-GPU edge devices.</p>
+  <p>Before my PhD I spent 16 years in industry at Intel and Sasken. At Intel I led Chrome OS integration for new Chromebook platforms, bringing up display and GPU-accelerated video drivers, and earlier built modem software for Intel's LTE platforms. <a href="{{ '/cv/' | relative_url }}">Full CV</a></p>
+</div>
+<div class="interests" aria-label="Research interests">
+  <span>Memory bandwidth regulation</span><span>Multicore interference</span><span>Edge AI and LLM inference</span><span>Real-time systems</span><span>Linux kernel</span><span>Power and performance</span>
 </div>
 
+<section>
+  <h2>News</h2>
+  <ul class="news">
+    {% for n in site.data.news %}<li><time>{{ n.date }}</time><span>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
 
-<!-- include adapter for srcObject shim -->
-<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
-<script src="js/main.js" async></script>
-<!--script src="../../../js/lib/ga.js"></script-->
-<script>
-//function download(){
-//    document.getElementById("download").click();
-//}
-function stopRecording() {
-    document.getElementById("output").innerHTML ="stop recording ..";
-    document.getElementById("record").click();
-    //setTimeout(download, 5000)
-}
-function startRecording(){
-    document.getElementById("record").click();
-    
-    //document.getElementById("output").innerHTML ="started recording ..";
-    setTimeout(stopRecording, 10000)
-}
-function ss22(){
-    document.getElementById("start").click();
-    setTimeout(startRecording, 10000)
-}
+<section>
+  <h2>Selected publications</h2>
+  {% for p in site.data.publications %}{% if p.selected %}{% include publication.html p=p %}{% endif %}{% endfor %}
+  <p class="more"><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
+</section>
 
-</script>
+{% if site.posts.size > 0 %}
+<section>
+  <h2>Recent posts</h2>
+  <ul class="posts">
+    {% for post in site.posts limit:3 %}<li><time>{{ post.date | date: "%-d %b %Y" }}</time><div><a class="pt" href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.summary %}<p>{{ post.summary }}</p>{% endif %}</div></li>
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ '/blog/' | relative_url }}">All posts →</a></p>
+</section>
+{% endif %}
 
-</body>
-</html>
+<section>
+  <h2>Current projects</h2>
+  <div class="proj">
+    <div><h3>LLM inference under shared-memory interference</h3><p>Characterising LLM performance on integrated-GPU edge devices when CPU workloads compete for memory, and building a kernel-level regulator together with a high-throughput serving engine. PyTorch, Nvidia Nsight.</p></div>
+    <div><h3>Energy cost of memory bandwidth regulation</h3><p>A gem5-based setup that measures how per-core regulation changes DRAM energy and low-power state residency.</p></div>
+    <div><h3>Linux Kernel Mentorship Program</h3><p>Mentee, Spring 2026, working toward upstream kernel contributions.</p></div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<div class="pub">
+  <div class="venue">{{ include.p.venue_short }}</div>
+  <div>
+    <div class="t">{{ include.p.title }}</div>
+    <div class="a">{{ include.p.authors | replace: site.author, "<b>Sudarshan Srinivasan</b>" }}</div>
+    <div class="v">{{ include.p.venue }}, {{ include.p.year }}</div>
+    {% if include.p.summary %}<p>{{ include.p.summary }}</p>{% endif %}
+    <div class="tags">
+      {% if include.p.paper %}<a href="{{ include.p.paper }}">Paper</a>{% endif %}
+      {% if include.p.pdf %}<a href="{{ include.p.pdf | relative_url }}">PDF</a>{% endif %}
+      {% if include.p.code %}<a href="{{ include.p.code }}">Code</a>{% endif %}
+      {% if include.p.slides %}<a href="{{ include.p.slides | relative_url }}">Slides</a>{% endif %}
+      {% if include.p.poster %}<a href="{{ include.p.poster | relative_url }}">Poster</a>{% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+# One entry per paper, newest first. Copy a block to add a new paper.
+# selected: true  -> also listed on the home page
+# Optional links: pdf, doi, code, slides, poster (leave out any you don't have)
+- title: "LMS-AR: LMS Prediction-Based Adaptive Regulator for Memory Bandwidth in Multicore Systems"
+  authors: "Sudarshan Srinivasan, D. Gangadharan, D. Goswami"
+  venue_short: "RTCSA 2026"
+  venue: "IEEE International Conference on Embedded and Real-Time Computing Systems and Applications (RTCSA)"
+  year: 2026
+  type: Conference
+  selected: true
+  summary: "An online, software-only memory bandwidth regulator built as a Linux kernel module. It predicts each core's memory demand with a least-mean-squares filter and re-allocates bandwidth budgets as workloads change, with no hardware support required."
+  paper: "https://ieeexplore.ieee.org/document/11662153/"
+  code: "https://github.com/ss22ongithub/LMSAdaptiveRegulator"

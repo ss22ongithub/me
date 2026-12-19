@@ -1,0 +1,15 @@
+---
+layout: default
+title: Publications
+nav: publications
+permalink: /publications/
+---
+<h1>Publications</h1>
+<p class="role">Papers, newest first. Links go to the published version and code where available.</p>
+{% assign years = site.data.publications | map: "year" | uniq %}
+{% for y in years %}
+<section class="yr">
+  <h2>{{ y }}</h2>
+  {% for p in site.data.publications %}{% if p.year == y %}{% include publication.html p=p %}{% endif %}{% endfor %}
+</section>
+{% endfor %}

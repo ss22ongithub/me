@@ -1,0 +1,43 @@
+# Site settings. Edit these, then commit; GitHub Pages rebuilds the site.
+title: Sudarshan Srinivasan
+description: PhD candidate in the Computer Systems Group at IIIT Hyderabad. Research on memory interference in multicore and edge AI platforms.
+author: Sudarshan Srinivasan
+initials: SS
+position: PhD candidate, Computer Systems Group
+affiliation: IIIT Hyderabad, India
+email: srinivasan.sudarshan@gmail.com
+github: ss22ongithub
+linkedin: https://in.linkedin.com/in/sudarshan-srinivasan-b688121
+scholar: ""            # paste your Google Scholar profile URL here to show the link
+photo: ""              # e.g. /assets/img/profile.jpg ; leave empty to show initials
+
+url: "https://ss22ongithub.github.io"
+baseurl: ""
+
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:title/
+timezone: Asia/Kolkata
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      nav: blog
+  - scope:
+      path: ""
+      type: drafts
+    values:
+      layout: post
+      nav: blog
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: blog/feed.xml
+
+exclude:
+  - README.md

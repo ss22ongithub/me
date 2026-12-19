@@ -1,0 +1,7 @@
+# Newest first. "text" can use Markdown (**bold**, [links](https://...)).
+- date: "2026"
+  text: "Our paper **LMS-AR**, an adaptive memory bandwidth regulator for multicore systems, appeared at **IEEE RTCSA 2026**. [Paper](https://ieeexplore.ieee.org/document/11662153/)"
+- date: "Spring 2026"
+  text: "Selected as a mentee in the **Linux Kernel Mentorship Program**."
+- date: "Aug 2023"
+  text: "Joined the Computer Systems Group at IIIT Hyderabad to start my PhD."

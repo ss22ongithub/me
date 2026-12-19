@@ -1,0 +1,73 @@
+---
+layout: default
+title: CV
+nav: cv
+permalink: /cv/
+---
+<div class="cvhead">
+  <div>
+    <h1><span class="scr">Curriculum vitae</span><span class="prt">Sudarshan Srinivasan</span></h1>
+    <p class="role"><span class="scr">Sudarshan Srinivasan · </span>{{ site.position }}, {{ site.affiliation }}<br>{{ site.email }} · github.com/{{ site.github }}</p>
+  </div>
+  <a class="btn" href="{{ '/assets/cv.pdf' | relative_url }}">Download PDF</a>
+</div>
+
+<div class="cv">
+<section>
+  <h2>Summary</h2>
+  <p>Systems PhD candidate at IIIT Hyderabad with 16 years of industry experience at Intel and Sasken. My research targets shared-memory interference on multicore and edge AI platforms, from Linux kernel bandwidth regulation to LLM inference on integrated GPUs.</p>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <table class="exp">
+    <tr><td>2023 – present</td><td><b>PhD, Computer Science</b>, <span class="org">IIIT Hyderabad</span><span class="d">Computer Systems Group</span></td></tr>
+    <tr><td>2005</td><td><b>B.E., Instrumentation Technology</b>, <span class="org">JSS Academy of Technical Education, Bangalore (VTU)</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  {% for p in site.data.publications %}<p class="cite">{{ p.authors | replace: site.author, "<b>Sudarshan Srinivasan</b>" }}. “{{ p.title }}.” <i>{{ p.venue_short }}</i>, {{ p.year }}.{% if p.paper %} <a href="{{ p.paper }}">Paper</a>{% endif %}{% if p.code %} · <a href="{{ p.code }}">Code</a>{% endif %}</p>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Research projects</h2>
+  <ul class="plain">
+    <li><b>LLM inference under shared-memory interference</b> (in progress): characterising LLM performance on integrated-GPU edge devices and building a kernel-level regulator plus a high-throughput serving engine.</li>
+    <li><b>Power analysis of memory bandwidth regulation</b> (in progress): a gem5 setup measuring how per-core regulation changes DRAM energy and low-power residency.</li>
+    <li><b>Linux Kernel Mentorship Program</b>, mentee, Spring 2026.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Industry experience</h2>
+  <table class="exp">
+    <tr><td>2018 – 2023</td><td><b>Chrome OS Integration Lead</b>, <span class="org">Intel India</span><span class="d">Enabled the i915 display and GPU-accelerated video drivers on Comet Lake, Jasper Lake and Alder Lake-N Chromebooks, from board bring-up to silicon power-on. Built a pre-silicon flow from open-source frameworks that brought the media pipeline to alpha quality before tape-out. Upstream work in <a href="https://chromium-review.googlesource.com/q/author:sudarshan.s@intel.com">Chrome OS</a>, <a href="https://github.com/intel/media-driver/pulls?q=+is%3Apr+author%3Ass22ongithub+">media-driver</a> and <a href="https://github.com/intel/libva-utils/pulls?q=is:pr+author:ss22ongithub">libva-utils</a>.</span></td></tr>
+    <tr><td>2017 – 2018</td><td><b>Technical Lead, Security Software</b>, <span class="org">Intel India</span><span class="d">Led a proof of concept for secure execution of composable apps on Kubernetes and HashiCorp orchestration, with hypervisors and Yocto.</span></td></tr>
+    <tr><td>2011 – 2017</td><td><b>Technical Lead, Modem Software</b>, <span class="org">Intel Mobile Communications</span><span class="d">Owned Layer 4 software for GSM/UMTS/LTE modems (XMM6360 to XMM7560) on ThreadX: SIM, SIM toolkit and AP–CP interfaces. Designed a real-time protocol-stack metrics framework with under 50 ms reporting and cut the modem's memory footprint. Integrated a CDMA stack into the multimode XMM7560 platform.</span></td></tr>
+    <tr><td>2008 – 2011</td><td><b>Senior Software Engineer</b>, <span class="org">Sasken Communication Technologies</span><span class="d">Extended the Android telephony framework and RIL for LTE-CDMA dual mode, SIM toolkit and the Bearer Independent Protocol.</span></td></tr>
+    <tr><td>2007 – 2008</td><td><b>Visiting Student</b>, <span class="org">Raman Research Institute</span><span class="d">Embedded Linux kernel modules on ARM9.</span></td></tr>
+    <tr><td>2005 – 2006</td><td><b>Programmer Analyst</b>, <span class="org">Cognizant</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>C, C++, Python; learning Rust</dd>
+    <dt>Systems</dt><dd>Linux kernel and user space, Chrome OS, RTOS (ThreadX), memory subsystem, power and performance tuning</dd>
+    <dt>Tools</dt><dd>perf, ftrace, gem5, Nvidia Nsight, PyTorch, GDB/KGDB, Lauterbach Trace32, SPEC CPU 2017, Git</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Awards</h2>
+  <ul class="plain">
+    <li>Intel Divisional Recognition Award, Chrome OS on Alder Lake, 2023</li>
+    <li>Intel Divisional Recognition Award, Chrome OS on Jasper Lake, 2020</li>
+    <li>Intel Divisional Recognition Award, CDMA integration on XMM7560, 2016</li>
+  </ul>
+</section>
+</div>
